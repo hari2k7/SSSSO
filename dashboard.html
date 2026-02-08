@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Samithi Activity Entry</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<script>
+  if (localStorage.getItem("role") !== "SAMITHI") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<h2>Samithi Activity Entry</h2>
+
+<p><b>Samithi:</b> <span id="samithiName"></span></p>
+<p><b>Convenor:</b> <span id="convenorName"></span></p>
+
+<form id="activityForm">
+
+  <label>Wing</label>
+  <select id="wing" required>
+    <option value="">--Select Wing--</option>
+    <option value="Spiritual">Spiritual</option>
+    <option value="Education">Education</option>
+    <option value="Service">Service</option>
+  </select>
+
+  <label>Activity</label>
+  <select id="activity" required>
+    <option value="">--Select Activity--</option>
+  </select>
+
+  <!-- Subtype (dropdown) -->
+  <div id="subTypeDiv" style="display:none;">
+    <label id="subTypeLabel"></label>
+    <select id="subType"></select>
+  </div>
+
+  <!-- Name -->
+  <div id="nameDiv" style="display:none;">
+    <label id="nameLabel"></label>
+    <input type="text" id="nameInput">
+  </div>
+
+  <!-- Checkboxes -->
+  <div id="checkDiv" style="display:none;">
+    <label id="checkLabel"></label><br>
+    <div id="checkOptions"></div>
+  </div>
+
+  <label>Date</label>
+  <input type="date" id="date" required>
+
+  <label>Men</label>
+  <input type="number" id="men" value="0" min="0">
+
+  <label>Mahilas</label>
+  <input type="number" id="mahilas" value="0" min="0">
+
+  <label>Balvikas Children</label>
+  <input type="number" id="balvikasChildren" value="0" min="0">
+
+  <label>Total</label>
+  <input type="number" id="total" readonly>
+
+  <button type="submit">Save Activity</button>
+</form>
+
+<hr>
+<ul id="activityList"></ul>
+
+<script src="js/app.js"></script>
+<script>
+  samithiName.textContent = localStorage.getItem("samithi");
+  convenorName.textContent = localStorage.getItem("convenor");
+</script>
+
+</body>
+</html>

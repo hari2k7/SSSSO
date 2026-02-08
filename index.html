@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SSSSO Events</title>
+</head>
+<body>
+
+<script>
+  // Smart redirect based on login role
+  const role = localStorage.getItem("role");
+
+  if (role === "SAMITHI") {
+    window.location.href = "dashboard.html";
+  } else if (role === "DISTRICT") {
+    window.location.href = "report.html";
+  } else {
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

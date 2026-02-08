@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>District Activity Report</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<h2>District Activity Report</h2>
+
+<label>Period</label>
+<select id="periodFilter">
+  <option value="ALL">All</option>
+  <option value="H1">Half Year 1 (Apr–Sep)</option>
+  <option value="H2">Half Year 2 (Oct–Mar)</option>
+  <option value="ANNUAL">Annual (Apr–Mar)</option>
+</select>
+
+<label>Samithi</label>
+<select id="samithiFilter">
+  <option value="ALL">All</option>
+</select>
+
+<br><br>
+
+<button onclick="generateReport()">Generate Report</button>
+<button onclick="downloadPDF()">Download PDF</button>
+<button onclick="downloadExcel()">Download Excel</button>
+
+<hr>
+
+<div id="summaryBlock"></div>
+
+<div id="reportOutput"></div>
+
+<script src="js/report.js"></script>
+
+</body>
+</html>
